@@ -1,0 +1,37 @@
+schema_version: "1.0"
+name: campo
+version: 1.0.0
+publisher: agromeda
+display_name: { es: Campo, en: Field }
+description:
+  es: Tareas de campo, asignación de cuadrillas y captura de tiempos. Bitácora operativa diaria.
+  en: Field tasks, crew assignment and time tracking. Daily operational log.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-campo
+categories: [phytotechnics, reporting]
+min_app_version: "2.0.0"
+target_size_kb_max: 2048
+permissions: [read:active_parcel, read:org_members, write:activity_log, device:location, ai_edit:invoke, ai_chat:context, storage:local]
+pricing: { model: free }
+contributes:
+  sidebar_entries:
+    - { id: campo_main, label: { es: Campo, en: Field }, icon: agriculture, route: /campo, order: 30 }
+  screens:
+    - { id: campo_dashboard, route: /campo, runtime: declarative, entry: ui/dashboard.yaml }
+    - { id: campo_task, route: /campo/tarea/:taskId, runtime: declarative, entry: ui/task.yaml }
+    - { id: campo_crew, route: /campo/cuadrilla, runtime: declarative, entry: ui/crew.yaml }
+  ai_edit_handlers:
+    - action_key: campo.task.create
+      label: { es: Crear tarea de campo, en: Create field task }
+      category: phytotechnics
+      fields:
+        - { name: parcel_id, type: parcel_id, required: true }
+        - { name: title, type: string, required: true }
+        - { name: kind, type: enum, enum_values: [scouting, harvest, weeding, pruning, irrigation, application, transport, maintenance, other], required: true }
+        - { name: due_date, type: date, required: true }
+    - action_key: campo.task.complete
+      label: { es: Completar tarea, en: Complete task }
+      category: phytotechnics
+      fields:
+        - { name: task_id, type: string, required: true }
+        - { name: hours_actual, type: number, required: true }
